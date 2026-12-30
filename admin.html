@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>لوحة التحكم | Sad lion</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+  <!-- Login View -->
+  <main class="auth-screen" id="auth-screen">
+    <div class="auth-card">
+      <div class="auth-brand">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <div>
+          <h1 class="auth-title">لوحة تحكم Sad lion</h1>
+          <p class="auth-sub">سجّل دخولك لإضافة الصور وتعديل بيانات الموقع مباشرة</p>
+        </div>
+      </div>
+
+      <form id="login-form" class="form-stack">
+        <div class="field">
+          <label for="token-input">رمز الدخول الآمن (GitHub Token)</label>
+          <div class="input-with-toggle">
+            <input
+              type="password"
+              id="token-input"
+              dir="ltr"
+              autocomplete="current-password"
+              placeholder="github_pat_..."
+              required
+            />
+            <button type="button" class="toggle-vis-btn" id="toggle-token-btn" aria-label="إظهار أو إخفاء الرمز">إظهار</button>
+          </div>
+        </div>
+
+        <label class="checkbox-row">
+          <input type="checkbox" id="remember-me" checked />
+          <span>تذكر تسجيل دخولي على هذا الجهاز</span>
+        </label>
+
+        <div class="alert alert-error" id="login-error" hidden></div>
+
+        <button type="submit" class="btn btn-primary btn-full" id="login-submit-btn">تسجيل الدخول</button>
+      </form>
+
+      <details class="setup-guide">
+        <summary>أول مرة تدخل؟ إزاي تجيب رمز الدخول في دقيقة واحدة</summary>
+        <ol>
+          <li>
+            افتح صفحة إنشاء الرمز في GitHub (وأنت مسجل دخول بحسابك):
+            <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">إنشاء رمز دخول جديد</a>
+          </li>
+          <li>اكتب أي اسم في <strong>Token name</strong> (مثل: <code>sad-lion-admin</code>).</li>
+          <li>في <strong>Repository access</strong> اختار <strong>Only select repositories</strong> ثم حدّد مستودع <code>sad-lion</code>.</li>
+          <li>في <strong>Permissions → Repository permissions</strong> غيّر <strong>Contents</strong> إلى <strong>Read and write</strong>.</li>
+          <li>اضغط <strong>Generate token</strong> بالأسفل، وانسخ الرمز وضعه في الخانة بالأعلى.</li>
+        </ol>
+        <p class="guide-note">رمز الدخول يُحفظ داخل متصفحك فقط ولا يُرسل لأي جهة غير GitHub.</p>
+      </details>
+
+      <div class="auth-footer">
+        <a href="index.html" class="back-link">→ العودة إلى الموقع العام</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- Dashboard View -->
+  <div class="dashboard" id="dashboard-screen" hidden>
+    <header class="dash-header">
+      <div class="container dash-header-inner">
+        <div class="dash-brand">
+          <span class="brand-mark" aria-hidden="true">S</span>
+          <div>
+            <strong id="dash-brand-name">Sad lion</strong>
+            <span class="dash-user" id="dash-user-label">لوحة التحكم</span>
+          </div>
+        </div>
+
+        <div class="dash-header-actions">
+          <a href="index.html" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" id="view-site-btn">عرض الموقع</a>
+          <button type="button" class="btn btn-outline btn-sm" id="refresh-btn">تحديث</button>
+          <button type="button" class="btn btn-danger btn-sm" id="logout-btn">تسجيل الخروج</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container dash-main">
+      <!-- Live status notice -->
+      <div class="status-banner" id="status-banner" hidden>
+        <span id="status-banner-text"></span>
+        <a href="index.html" target="_blank" rel="noopener noreferrer">معاينة الموقع المباشر</a>
+      </div>
+
+      <!-- Tabs -->
+      <nav class="dash-tabs" role="tablist" aria-label="أقسام لوحة التحكم">
+        <button type="button" class="tab-btn active" data-tab="works" id="tab-works" role="tab" aria-selected="true">المعرض والأعمال</button>
+        <button type="button" class="tab-btn" data-tab="profile" id="tab-profile" role="tab" aria-selected="false">بيانات الموقع والتواصل</button>
+        <button type="button" class="tab-btn" data-tab="services" id="tab-services" role="tab" aria-selected="false">الخدمات</button>
+      </nav>
+
+      <!-- Works Tab -->
+      <section class="tab-panel" id="panel-works">
+        <div class="stats-grid" id="stats-grid">
+          <div class="stat-card">
+            <span class="stat-label">إجمالي الأعمال</span>
+            <strong id="stat-total">0</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">داكن فاخر</span>
+            <strong id="stat-dark">0</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">دافئ كلاسيكي</span>
+            <strong id="stat-warm">0</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">عربي ومزدوج</span>
+            <strong id="stat-special">0</strong>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <div class="card-head">
+            <div>
+              <h2>إضافة تصميم جديد</h2>
+              <p>ارفع الصورة من موبايلك أو الكمبيوتر وستُنشر مباشرة لجميع زوار الموقع.</p>
+            </div>
+          </div>
+
+          <form id="upload-form" class="upload-layout">
+            <label class="dropzone" for="upload-file" id="upload-dropzone">
+              <input type="file" id="upload-file" accept="image/*" hidden />
+              <img id="upload-preview" alt="معاينة الصورة" hidden />
+              <div id="upload-placeholder">
+                <strong>اضغط لاختيار صورة</strong>
+                <span>يتم تحسين حجم الصورة تلقائياً لتعمل بسرعة</span>
+              </div>
+            </label>
+
+            <div class="form-stack">
+              <div class="form-row">
+                <div class="field">
+                  <label for="new-title">اسم / عنوان التصميم</label>
+                  <input type="text" id="new-title" placeholder="مثال: Maryam 2027" required />
+                </div>
+                <div class="field">
+                  <label for="new-category">التصنيف</label>
+                  <select id="new-category"></select>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="new-desc">وصف مختصر</label>
+                <textarea id="new-desc" rows="2" placeholder="العبارة المكتوبة على التصميم أو نبذة سريعة..."></textarea>
+              </div>
+
+              <label class="checkbox-row">
+                <input type="checkbox" id="new-featured" />
+                <span>تعيين كتصميم مميز في الواجهة الرئيسية (Hero)</span>
+              </label>
+
+              <button type="submit" class="btn btn-primary" id="upload-submit-btn">رفع ونشر التصميم</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="panel-card">
+          <div class="card-head">
+            <div>
+              <h2>الأعمال المنشورة حالياً</h2>
+              <p>يمكنك تعديل أي تصميم، تعيينه كعمل رئيسي في الواجهة، رفعه لأعلى، أو حذفه.</p>
+            </div>
+          </div>
+          <div class="works-admin-grid" id="works-admin-grid"></div>
+        </div>
+      </section>
+
+      <!-- Profile Tab -->
+      <section class="tab-panel" id="panel-profile" hidden>
+        <div class="panel-card">
+          <div class="card-head">
+            <div>
+              <h2>بيانات الموقع وروابط التواصل</h2>
+              <p>أي تعديل تحفظه هنا يظهر لكل زوار الموقع بعد ثوانٍ.</p>
+            </div>
+          </div>
+
+          <form id="profile-form" class="form-stack">
+            <div class="form-row">
+              <div class="field">
+                <label for="p-brandName">اسم الصفحة / العلامة التجارية</label>
+                <input type="text" id="p-brandName" required />
+              </div>
+              <div class="field">
+                <label for="p-brandRole">الوصف الصغير أسفل الاسم</label>
+                <input type="text" id="p-brandRole" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="p-heroEyebrow">السطر التعريفي أعلى العنوان الرئيسي</label>
+              <input type="text" id="p-heroEyebrow" />
+            </div>
+
+            <div class="field">
+              <label for="p-heroTitle">العنوان الرئيسي في أعلى الموقع</label>
+              <input type="text" id="p-heroTitle" required />
+            </div>
+
+            <div class="field">
+              <label for="p-heroDesc">الوصف أسفل العنوان الرئيسي</label>
+              <textarea id="p-heroDesc" rows="3"></textarea>
+            </div>
+
+            <div class="field">
+              <label for="p-aboutTitle">عنوان قسم عن المصمم</label>
+              <input type="text" id="p-aboutTitle" />
+            </div>
+
+            <div class="field">
+              <label for="p-aboutBio">النبذة التعريفية</label>
+              <textarea id="p-aboutBio" rows="3"></textarea>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label for="p-whatsapp">رقم الواتساب (بالكود الدولي)</label>
+                <input type="text" id="p-whatsapp" dir="ltr" placeholder="201099068982" />
+              </div>
+              <div class="field">
+                <label for="p-facebookUrl">رابط صفحة فيسبوك</label>
+                <input type="url" id="p-facebookUrl" dir="ltr" placeholder="https://www.facebook.com/..." />
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary" id="save-profile-btn">حفظ ونشر بيانات الموقع</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- Services Tab -->
+      <section class="tab-panel" id="panel-services" hidden>
+        <div class="panel-card">
+          <div class="card-head">
+            <div>
+              <h2>تعديل بطاقات الخدمات</h2>
+              <p>حدّث أسماء الخدمات ووصفها التي تظهر للعملاء في الموقع الرئيسي.</p>
+            </div>
+          </div>
+
+          <form id="services-form" class="form-stack">
+            <div class="services-admin-list" id="services-admin-list"></div>
+            <button type="submit" class="btn btn-primary" id="save-services-btn">حفظ ونشر الخدمات</button>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Edit Work Modal -->
+  <div class="modal-backdrop" id="edit-modal" role="dialog" aria-modal="true" aria-label="تعديل التصميم" hidden>
+    <div class="modal-panel">
+      <div class="modal-head">
+        <h3>تعديل تفاصيل التصميم</h3>
+        <button type="button" class="close-btn" id="edit-close-btn" aria-label="إغلاق">×</button>
+      </div>
+      <form id="edit-form" class="form-stack">
+        <input type="hidden" id="edit-id" />
+        <div class="field">
+          <label for="edit-title">العنوان</label>
+          <input type="text" id="edit-title" required />
+        </div>
+        <div class="field">
+          <label for="edit-category">التصنيف</label>
+          <select id="edit-category"></select>
+        </div>
+        <div class="field">
+          <label for="edit-desc">الوصف</label>
+          <textarea id="edit-desc" rows="3"></textarea>
+        </div>
+        <div class="modal-actions">
+          <button type="submit" class="btn btn-primary" id="edit-save-btn">حفظ التعديلات</button>
+          <button type="button" class="btn btn-outline" id="edit-cancel-btn">إلغاء</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="admin.js"></script>
+</body>
+</html>

@@ -32,12 +32,12 @@
       </nav>
 
       <div class="header-actions">
-        <button type="button" class="btn-icon" id="open-settings-btn" title="تعديل بيانات الموقع" aria-label="تعديل بيانات الموقع">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/>
-            <circle cx="12" cy="12" r="3"/>
+        <a href="admin.html" class="btn-icon" id="header-admin-link" title="تسجيل دخول لوحة التحكم" aria-label="تسجيل دخول لوحة التحكم">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
           </svg>
-        </button>
+        </a>
         <a href="#contact" class="btn btn-primary btn-sm" id="header-order-btn">اطلب الآن</a>
         <button type="button" class="btn-icon menu-toggle" id="menu-toggle-btn" aria-label="فتح القائمة" aria-expanded="false">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
@@ -85,12 +85,12 @@
         <div class="hero-visual">
           <figure class="featured-frame" id="hero-featured-trigger" role="button" tabindex="0" aria-label="عرض التصميم المميز بالحجم الكامل">
             <div class="featured-image-wrap">
-              <img src="images/dania-2027.jpg" alt="تصميم اسم Dania 2027 ثلاثي الأبعاد مع تاج ذهبي من تنفيذ Sad lion" />
+              <img id="hero-featured-img" src="images/dania-2027.jpg" alt="تصميم اسم Dania 2027 ثلاثي الأبعاد مع تاج ذهبي من تنفيذ Sad lion" />
             </div>
             <figcaption class="featured-caption">
               <div>
                 <span class="caption-label">أحدث الأعمال</span>
-                <strong>تصميم اسم Dania 2027</strong>
+                <strong id="hero-featured-title">Dania 2027</strong>
               </div>
               <span class="caption-tag">تصميم مميز</span>
             </figcaption>
@@ -102,22 +102,15 @@
     <!-- Gallery Section -->
     <section class="section" id="gallery">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head compact">
           <div>
             <p class="eyebrow">معرض الأعمال</p>
             <h2 class="section-title">أعمال حقيقية وتصاميم مميزة</h2>
             <p class="section-subtitle">تصفح أحدث تصاميم الأسماء والمناسبات حسب الأسلوب اللوني، أو اضغط على أي تصميم لمعاينته وطلب تصميم مشابه.</p>
           </div>
-          <button type="button" class="btn btn-gold-outline" id="open-upload-btn">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <line x1="12" y1="5" x2="12" y2="19"/>
-              <line x1="5" y1="12" x2="19" y2="12"/>
-            </svg>
-            إضافة صورة للمعرض
-          </button>
         </div>
 
-        <div class="filter-bar" role="tablist" aria-label="تصنيف الأعمال">
+        <div class="filter-bar" id="filter-bar" role="tablist" aria-label="تصنيف الأعمال">
           <button type="button" class="filter-btn active" data-filter="all" id="filter-all" role="tab" aria-selected="true">الكل (11)</button>
           <button type="button" class="filter-btn" data-filter="dark" id="filter-dark" role="tab" aria-selected="false">داكن فاخر</button>
           <button type="button" class="filter-btn" data-filter="warm" id="filter-warm" role="tab" aria-selected="false">دافئ كلاسيكي</button>
@@ -138,35 +131,7 @@
           </div>
         </div>
 
-        <div class="services-grid">
-          <article class="service-card">
-            <span class="service-index">01</span>
-            <h3>تصاميم أسماء 3D</h3>
-            <p>تنفيذ الأسماء والحروف بأسلوب ثلاثي الأبعاد مع إضاءة ذهبية وإكسسوارات مخصصة تناسب البروفايل والهدايا.</p>
-            <button type="button" class="service-link" data-select-service="تصميم اسم 3D مخصص" id="service-btn-names">اطلب هذه الخدمة</button>
-          </article>
-
-          <article class="service-card">
-            <span class="service-index">02</span>
-            <h3>كروت تهاني ومناسبات</h3>
-            <p>تصاميم دافئة ومبتكرة لأعياد الميلاد، العام الجديد، رمضان، التخرج، والأفراح مع العبارات التي تختارها.</p>
-            <button type="button" class="service-link" data-select-service="كارت تهنئة أو مناسبة" id="service-btn-occasions">اطلب هذه الخدمة</button>
-          </article>
-
-          <article class="service-card">
-            <span class="service-index">03</span>
-            <h3>بوسترات وهوية سوشيال</h3>
-            <p>إعداد بوسترات إعلانية وأغلفة صفحات فيسبوك وإنستجرام بتناسق لوني يرفع من ثقة جمهورك ومبيعاتك.</p>
-            <button type="button" class="service-link" data-select-service="بوستر سوشيال ميديا" id="service-btn-social">اطلب هذه الخدمة</button>
-          </article>
-
-          <article class="service-card">
-            <span class="service-index">04</span>
-            <h3>تعديل ودمج صور احترافي</h3>
-            <p>ضبط الإضاءة والألوان، إزالة العناصر غير المرغوبة، ودمج الصور بشكل طبيعي وواقعي بدقة عالية.</p>
-            <button type="button" class="service-link" data-select-service="تعديل ودمج صور" id="service-btn-retouch">اطلب هذه الخدمة</button>
-          </article>
-        </div>
+        <div class="services-grid" id="services-grid"></div>
       </div>
     </section>
 
@@ -228,10 +193,10 @@
             </div>
             <div>
               <dt>واتساب</dt>
-              <dd id="about-wa-display" data-bind="whatsappDisplay"><a href="https://wa.me/201099068982" target="_blank" rel="noopener noreferrer" dir="ltr">+201099068982</a></dd>
+              <dd id="about-wa-display"><a href="https://wa.me/201099068982" target="_blank" rel="noopener noreferrer" dir="ltr">+201099068982</a></dd>
             </div>
           </dl>
-          <button type="button" class="btn btn-outline btn-full" id="about-edit-btn">تحديث بياناتي الآن</button>
+          <a href="#contact" class="btn btn-primary btn-full" id="about-order-btn">اطلب تصميمك الآن</a>
         </div>
       </div>
     </section>
@@ -256,14 +221,14 @@
               <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm5.8 14.07c-.24.68-1.42 1.31-1.95 1.39-.5.07-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.91-1.26-4.8-4.18-4.95-4.38-.14-.19-1.18-1.57-1.18-3 0-1.42.75-2.12 1.01-2.41.27-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.65.49.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.15.14-.3.3-.13.59.17.29.75 1.24 1.62 2.01 1.11.99 2.05 1.3 2.34 1.44.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.14.26.1 1.69.8 1.98.94.29.15.48.22.56.34.07.12.07.7-.17 1.38z"/>
               </svg>
-              <span>تواصل عبر واتساب (<span dir="ltr">+201099068982</span>)</span>
+              <span id="contact-wa-label">تواصل عبر واتساب (<span dir="ltr">+201099068982</span>)</span>
             </a>
             <button type="button" class="quick-link" id="copy-page-info-btn">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
                 <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
               </svg>
-              <span>نسخ بيانات الطلب السريع</span>
+              <span>نسخ نموذج الطلب السريع</span>
             </button>
           </div>
         </div>
@@ -318,6 +283,13 @@
         <a href="#gallery">المعرض</a>
         <a href="#services">الخدمات</a>
         <a href="#contact">اطلب تصميمك</a>
+        <a href="admin.html" class="footer-admin-link" id="footer-admin-link">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+          </svg>
+          لوحة التحكم
+        </a>
       </div>
     </div>
   </footer>
@@ -339,88 +311,8 @@
         </div>
         <div class="lightbox-actions">
           <button type="button" class="btn btn-primary btn-sm" id="lightbox-order-btn">اطلب تصميم مشابه</button>
-          <button type="button" class="btn btn-danger btn-sm" id="lightbox-delete-btn" hidden>حذف الصورة</button>
         </div>
       </div>
-    </div>
-  </div>
-
-  <!-- Upload Modal -->
-  <div class="modal-backdrop" id="upload-modal" role="dialog" aria-modal="true" aria-label="إضافة صورة جديدة للمعرض" hidden>
-    <div class="modal-panel">
-      <div class="modal-head">
-        <h3>إضافة تصميم جديد للمعرض</h3>
-        <button type="button" class="modal-close-inline" id="upload-close-btn" aria-label="إغلاق">×</button>
-      </div>
-      <form id="upload-form" class="modal-form">
-        <label class="dropzone" for="upload-file-input" id="upload-dropzone">
-          <input type="file" id="upload-file-input" accept="image/*" hidden required />
-          <img id="upload-preview-img" alt="معاينة الصورة" hidden />
-          <div id="upload-placeholder">
-            <strong>اضغط لاختيار صورة من جهازك</strong>
-            <span>PNG, JPG أو WEBP — يتم حفظها محلياً في متصفحك</span>
-          </div>
-        </label>
-
-        <div class="field">
-          <label for="upload-title">عنوان التصميم</label>
-          <input type="text" id="upload-title" placeholder="مثال: تصميم اسم سارة 2027" required />
-        </div>
-
-        <div class="field">
-          <label for="upload-category">التصنيف</label>
-          <select id="upload-category">
-            <option value="dark">داكن فاخر</option>
-            <option value="warm">دافئ كلاسيكي</option>
-            <option value="special">إصدار عربي ومزدوج</option>
-          </select>
-        </div>
-
-        <div class="field">
-          <label for="upload-desc">وصف مختصر (اختياري)</label>
-          <textarea id="upload-desc" rows="2" placeholder="نبذة سريعة عن التصميم أو الأسلوب المستخدم..."></textarea>
-        </div>
-
-        <button type="submit" class="btn btn-primary btn-full" id="upload-submit-btn">حفظ في المعرض</button>
-      </form>
-    </div>
-  </div>
-
-  <!-- Settings Modal -->
-  <div class="modal-backdrop" id="settings-modal" role="dialog" aria-modal="true" aria-label="تعديل بيانات الموقع" hidden>
-    <div class="modal-panel">
-      <div class="modal-head">
-        <h3>تعديل بيانات موقعك</h3>
-        <button type="button" class="modal-close-inline" id="settings-close-btn" aria-label="إغلاق">×</button>
-      </div>
-      <form id="settings-form" class="modal-form">
-        <div class="field">
-          <label for="set-brand">اسم الصفحة / العلامة التجارية</label>
-          <input type="text" id="set-brand" required />
-        </div>
-        <div class="field">
-          <label for="set-role">الوصف القصير أسفل الاسم</label>
-          <input type="text" id="set-role" />
-        </div>
-        <div class="field">
-          <label for="set-bio">نبذة عنك</label>
-          <textarea id="set-bio" rows="3"></textarea>
-        </div>
-        <div class="form-row">
-          <div class="field">
-            <label for="set-whatsapp">رقم واتساب (بالكود الدولي)</label>
-            <input type="text" id="set-whatsapp" placeholder="2010XXXXXXXX" dir="ltr" />
-          </div>
-          <div class="field">
-            <label for="set-facebook">رابط صفحة فيسبوك</label>
-            <input type="url" id="set-facebook" placeholder="https://facebook.com/..." dir="ltr" />
-          </div>
-        </div>
-        <div class="modal-actions-row">
-          <button type="submit" class="btn btn-primary" id="settings-save-btn">حفظ التعديلات</button>
-          <button type="button" class="btn btn-outline" id="settings-reset-btn">استعادة الافتراضي</button>
-        </div>
-      </form>
     </div>
   </div>
 

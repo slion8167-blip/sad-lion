@@ -849,6 +849,8 @@ button {
 
 .footer-links {
   display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   gap: 1.25rem;
   font-size: 0.88rem;
   color: var(--text-muted);
@@ -856,6 +858,29 @@ button {
 
 .footer-links a:hover {
   color: var(--gold);
+}
+
+.footer-admin-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  font-size: 0.8rem;
+}
+
+.footer-admin-link:hover {
+  border-color: var(--border-strong);
+}
+
+.gallery-empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  color: var(--text-muted);
+  padding: 2.5rem 1rem;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-md);
 }
 
 /* Modals */
