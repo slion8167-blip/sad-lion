@@ -39,7 +39,7 @@
     t.textContent = msg;
     t.classList.add('show');
     clearTimeout(showToast.timer);
-    showToast.timer = setTimeout(() => t.classList.remove('show'), 2800);
+    showToast.timer = setTimeout(() => t.classList.remove('show'), 4500);
   }
 
   function showStatusBanner(msg) {
@@ -101,10 +101,26 @@
     }
 
     saveToken(token, remember);
-    $('dash-user-label').textContent = `مسجل دخول: @${user.login}`;
+    const userLabel = $('dash-user-label');
+    userLabel.textContent = 'مسجل دخول: ';
+    const loginSpan = document.createElement('span');
+    loginSpan.dir = 'ltr';
+    loginSpan.style.display = 'inline-block';
+    loginSpan.textContent = `@${user.login}`;
+    userLabel.appendChild(loginSpan);
     await loadRemoteData();
     $('auth-screen').hidden = true;
     $('dashboard-screen').hidden = false;
+  }
+
+  function formatGhError(err) {
+    if (err.status === 401) {
+      return 'رمز الدخول غير صحيح أو منتهي الصلاحية.';
+    }
+    if (err.status === 403 || String(err.message || '').includes('Resource not accessible by personal access token')) {
+      return 'رمز الدخول ينقصه صلاحية الكتابة. افتح إعدادات التوكن في GitHub وغيّر Contents إلى Read and write ثم اضغط Save changes.';
+    }
+    return err.message || 'حدث خطأ غير متوقع.';
   }
 
   async function loadRemoteData() {
@@ -246,7 +262,7 @@
           renderWorks();
           showToast('تم تعيين التصميم في الواجهة الرئيسية');
         } catch (err) {
-          showToast(`حدث خطأ: ${err.message}`);
+          showToast(formatGhError(err));
           featBtn.disabled = false;
         }
       });
@@ -265,7 +281,7 @@
           renderWorks();
           showToast('تم نقل التصميم للأعلى');
         } catch (err) {
-          showToast(`حدث خطأ: ${err.message}`);
+          showToast(formatGhError(err));
         }
       });
 
@@ -313,7 +329,7 @@
       renderWorks();
       showToast('تم حذف التصميم من الموقع');
     } catch (err) {
-      showToast(`تعذّر الحذف: ${err.message}`);
+      showToast(formatGhError(err));
       btn.disabled = false;
       btn.textContent = 'حذف';
     }
@@ -421,7 +437,7 @@
       await loadRemoteData();
       showToast('تم تحديث البيانات من GitHub');
     } catch (err) {
-      showToast(`خطأ في التحديث: ${err.message}`);
+      showToast(formatGhError(err));
     } finally {
       $('refresh-btn').disabled = false;
     }
@@ -504,7 +520,7 @@
       renderWorks();
       showToast('تم رفع ونشر التصميم بنجاح!');
     } catch (err) {
-      showToast(`حدث خطأ أثناء الرفع: ${err.message}`);
+      showToast(formatGhError(err));
     } finally {
       btn.disabled = false;
       btn.textContent = 'رفع ونشر التصميم';
@@ -537,7 +553,7 @@
       renderWorks();
       showToast('تم حفظ تعديلات التصميم');
     } catch (err) {
-      showToast(`تعذّر الحفظ: ${err.message}`);
+      showToast(formatGhError(err));
     } finally {
       btn.disabled = false;
       btn.textContent = 'حفظ التعديلات';
@@ -567,7 +583,7 @@
       $('dash-brand-name').textContent = siteData.profile.brandName;
       showToast('تم حفظ ونشر بيانات الموقع');
     } catch (err) {
-      showToast(`تعذّر الحفظ: ${err.message}`);
+      showToast(formatGhError(err));
     } finally {
       btn.disabled = false;
       btn.textContent = 'حفظ ونشر بيانات الموقع';
@@ -591,7 +607,7 @@
       await saveRemoteData('Update services descriptions');
       showToast('تم حفظ ونشر الخدمات');
     } catch (err) {
-      showToast(`تعذّر الحفظ: ${err.message}`);
+      showToast(formatGhError(err));
     } finally {
       btn.disabled = false;
       btn.textContent = 'حفظ ونشر الخدمات';
